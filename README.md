@@ -1,0 +1,6 @@
+# Chem Paper Writer ...
+
+Under construction ...
+
+[ ] Trying to separate skills and tools etc.
+
