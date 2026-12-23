@@ -17,9 +17,9 @@ from ..settings import MAX_PAPER_REV_EPOCH, MAX_CONCURRENT_GRAD_STUDENTS, GRAD_S
 
 # # Overall State
 # class ResearchProgress(TypedDict):
-#     topic: str
+#     research_topic: str
 #     next_steps: list[ToDo]
-#     outcome: Annotated[list[ResearchOutput], merge_output]
+#     research_output_list: Annotated[list[ResearchOutput], merge_output]
 #     postdoc_feedback: str
 #     epoch: int
 #     # okayed: bool
@@ -41,7 +41,7 @@ from ..settings import MAX_PAPER_REV_EPOCH, MAX_CONCURRENT_GRAD_STUDENTS, GRAD_S
 def PI(research_progress: ResearchProgress, runtime: Runtime[LabContext]):
     """The PI node: given the research topic and the current progress, assign skills and subtasks to grad students."""
     # 1. Gather information from the graph state, a.k.a. the research_progress TypedDict
-    research_topic = research_progress["topic"]
+    research_topic = research_progress["research_topic"]
     if not research_topic:
         raise ValueError("Research topic is empty. Cannot proceed.")
     epoch = research_progress["epoch"]
@@ -57,8 +57,8 @@ def PI(research_progress: ResearchProgress, runtime: Runtime[LabContext]):
     ready_to_submit = research_progress["ready_to_submit"]
 
     # 2. Gather information from the runtime context, a.k.a. the LabContext dataclass
-    skill_catalog = runtime.context.skill_catelog
-    tool_catalog = runtime.context.tool_catelog
+    skill_catalog = runtime.context.skill_catalog
+    tool_catalog = runtime.context.tool_catalog
 
     # 3. Check current progress
     ready_to_giveup = epoch >= MAX_PAPER_REV_EPOCH
@@ -96,6 +96,9 @@ def PI(research_progress: ResearchProgress, runtime: Runtime[LabContext]):
         raise TypeError(f"Expected LabPlan, got {type(next_epoch_lab_plan)}")
 
     # 6. Return the next plan (actually needs cleaning up ...)
+    # Need to make sure the tools needed in the plan are actually available in the tool catalog, and that the skills are valid.
+
     return {"next_steps": next_epoch_lab_plan.plan,
-            "epoch": epoch+1}
+            "epoch": epoch+1,
+            "pi_thoughts": AIMessage(content=next_epoch_lab_plan.rationales)}
 

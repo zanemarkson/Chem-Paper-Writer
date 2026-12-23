@@ -1,5 +1,7 @@
 """ All the prompt templates that wrap around the key information from Research Progress, Angry Email and Big Picture """
 
+# 1. PI prompt templates: Basic + Replan
+
 PI_SYSTEM_TEMPLATE = """\
 You are the PI of a research Lab. You have a topic to do research and write paper on, and you have to build a team of graduate students to do it. 
 You can only pick from the skills in the skill catalog and assign to graduate students, and each skill can only be used once. 
@@ -44,8 +46,10 @@ help, rewrite subtasks that were too vague or overlapped, and change tools where
 specialist lacked one it needed.
 """
 
+# Graduate student prompt templates: Basic + Feedback
+
 GRAD_STUDENT_USER_TEMPLATE = """\
-You are one graduate student of a lab doing this research:
+For this research initiative, here is your research:
 <research_topic>
 {research_topic}
 </research_topic>
@@ -56,7 +60,7 @@ Your subtask (stay within it; other specialists cover the rest):
 </subtask>
 """
 
-GRAD_STUDENT_FEEDBACK_TEMPLATE = """\
+GRAD_STUDENT_MANUSCRIPT_REVIEW_TEMPLATE = """\
 A previous attempt was rejected for this reason; take it into account:
 <postdoc_feedback>
 {postdoc_feedback}
